@@ -1,0 +1,648 @@
+/* Five Families — Borough MVP greybox. Noir palette, front cards dominant (§17.1). */
+
+:root {
+  --bg: #16130f;
+  --panel: #201c16;
+  --panel-2: #292319;
+  --line: #3a3226;
+  --ink: #e8ddc8;
+  --ink-dim: #a3947a;
+  --gold: #caa04c;
+  --blood: #a8422f;
+  --green: #6d8f5b;
+  --blue: #5f7d99;
+  --score: #caa04c;
+  --dirt: #a8422f;
+  --door: #6d8f5b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---- header ---- */
+.op-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.op-header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.op-header .round {
+  font-size: 1rem;
+  color: var(--ink-dim);
+}
+.op-header .priority {
+  margin-left: auto;
+  font-style: italic;
+  color: var(--ink-dim);
+}
+.case-pips {
+  display: flex;
+  gap: 4px;
+}
+.case-pip {
+  width: 14px;
+  height: 18px;
+  border: 1px solid var(--ink-dim);
+  border-radius: 2px;
+  background: transparent;
+}
+.case-pip.filled {
+  background: var(--blood);
+  border-color: var(--blood);
+}
+
+/* ---- main grid: Nico | fronts | consequences ---- */
+.op-grid {
+  display: grid;
+  grid-template-columns: 190px 1fr 230px;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .op-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+}
+.panel h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+
+/* ---- front cards (60–70% of visual weight) ---- */
+.fronts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .fronts {
+    grid-template-columns: 1fr;
+  }
+}
+.front-card {
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.front-card:hover {
+  transform: translateY(-2px);
+}
+.front-card.kind-score { border-top: 6px solid var(--score); }
+.front-card.kind-dirt { border-top: 6px solid var(--dirt); }
+.front-card.kind-door { border-top: 6px solid var(--door); }
+.front-card.targetable { border-color: var(--gold); }
+.front-card.secured { opacity: 0.75; }
+.front-kind {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.kind-score .front-kind { color: var(--score); }
+.kind-dirt .front-kind { color: var(--dirt); }
+.kind-door .front-kind { color: var(--door); }
+.front-card h2 {
+  font-size: 1.15rem;
+}
+.front-loc {
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+.front-obj {
+  font-size: 0.9rem;
+}
+.front-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.defense-badge {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+.state-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+}
+.state-badge.state-open { color: var(--green); border-color: var(--green); }
+.state-badge.state-threatened { color: var(--gold); border-color: var(--gold); }
+.state-badge.state-secured { color: var(--bg); background: var(--green); border-color: var(--green); }
+.state-badge.state-locked { color: var(--blood); border-color: var(--blood); }
+.front-risk {
+  font-size: 0.78rem;
+  color: var(--blood);
+}
+.front-face-effect {
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+.front-roles {
+  display: flex;
+  gap: 6px;
+  min-height: 22px;
+}
+.role-chip {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--gold);
+  color: var(--bg);
+}
+.role-chip.face { background: var(--blood); color: var(--ink); }
+.role-chip.hand { background: var(--gold); }
+.role-chip.asset { background: var(--blue); color: var(--bg); }
+
+/* ---- crew strip ---- */
+.crew-strip {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .crew-strip {
+    grid-template-columns: 1fr;
+  }
+}
+.crew-cards {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.crew-card {
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  width: 170px;
+  cursor: grab;
+  transition: border-color 0.15s;
+}
+.crew-card.selected {
+  border-color: var(--gold);
+}
+.crew-card.unavailable {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.crew-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.portrait {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+.crew-name {
+  font-size: 0.9rem;
+  line-height: 1.15;
+}
+.crew-arch {
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+.die {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+}
+.die .pips {
+  color: var(--gold);
+  font-weight: bold;
+}
+.die.face-muscle { border-color: var(--blood); }
+.die.face-bribe { border-color: var(--gold); }
+.die.face-bootleg { border-color: var(--blue); }
+.die.face-wild { border-color: var(--green); }
+.crew-specialty {
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+  margin-top: 6px;
+}
+.scar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.scar-tag {
+  font-size: 0.66rem;
+  color: var(--blood);
+  border: 1px solid var(--blood);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+/* ---- role slots ---- */
+.role-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.role-slot {
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+}
+.role-slot.active {
+  border-color: var(--gold);
+}
+.role-slot.filled {
+  border-style: solid;
+}
+.role-slot .slot-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  width: 52px;
+  color: var(--ink-dim);
+}
+.slot-crew {
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.slot-target {
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+.slot-hint {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+.mod-chip {
+  font-size: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1px 8px;
+  background: var(--bg);
+  color: var(--ink-dim);
+}
+.mod-chip.on {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+select {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  max-width: 240px;
+}
+
+/* ---- Nico panel ---- */
+.nico-portrait {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: var(--line);
+  color: var(--blood);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.nico-priority {
+  font-style: italic;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.asset {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+  font-size: 0.8rem;
+}
+.asset .asset-name {
+  color: var(--blue);
+}
+.asset.committed .asset-name {
+  color: var(--blood);
+}
+.asset .asset-loc {
+  color: var(--ink-dim);
+  font-size: 0.72rem;
+}
+.nico-response-line {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--blood);
+}
+
+/* ---- consequences panel ---- */
+.conseq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.crack-item {
+  border-left: 3px solid var(--dirt);
+  padding-left: 6px;
+}
+.crack-item .crack-type {
+  color: var(--ink-dim);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+.crack-item.spent {
+  opacity: 0.5;
+}
+.tactic-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tactic-card button {
+  align-self: flex-start;
+}
+.warn {
+  color: var(--blood);
+}
+
+/* ---- buttons ---- */
+.btn {
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+.btn:hover {
+  border-color: var(--gold);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-commit {
+  background: var(--blood);
+  color: var(--ink);
+  border: none;
+  font-size: 1.05rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 6px;
+}
+.btn-commit:hover {
+  filter: brightness(1.15);
+}
+.btn-small {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+}
+
+/* ---- overlays: briefing, prep, round report, outcome ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 5, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+  overflow-y: auto;
+}
+.overlay-card {
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  max-width: 640px;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.overlay-card h2 {
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+}
+.overlay-card .lede {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.prep-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .prep-options {
+    grid-template-columns: 1fr;
+  }
+}
+.prep-option {
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  color: var(--ink);
+}
+.prep-option:hover {
+  border-color: var(--gold);
+}
+.prep-option .prep-name {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+.prep-option .prep-effect {
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+.report-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.report-log .log-phase {
+  color: var(--ink-dim);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.outcome-pattern {
+  font-size: 1.6rem;
+  color: var(--gold);
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+.outcome-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  font-size: 0.9rem;
+}
+.outcome-grid dt {
+  color: var(--ink-dim);
+}
+.preview-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.errors {
+  color: var(--blood);
+  font-size: 0.82rem;
+}
+
+/* ---- campaign screen ---- */
+.campaign {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.campaign h1 {
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.op-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.op-slot {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.op-slot.locked {
+  opacity: 0.55;
+}
+.op-slot h2 {
+  font-size: 1rem;
+  color: var(--gold);
+}
+.op-slot .act {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-dim);
+}
+.op-slot ul {
+  list-style: none;
+  padding: 0;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.resources-bar {
+  display: flex;
+  gap: 18px;
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+  flex-wrap: wrap;
+}
+.commit-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
