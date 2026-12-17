@@ -1,0 +1,70 @@
+# TCL Google TV debloat list (keeps the stock Google TV home screen)
+#
+# Built from the TCL Google TV lists in CleanYourTV (github.com/Gathin23/cleanyourtv, MIT licence):
+# 38 lists from real TCL sets (C6K, C7K, C755, C845, QM6K, QM7K, QM8L, G03-G10 boards...).
+# Each package below is disabled on most of those sets with nothing reported broken.
+#
+# Packages are DISABLED with `pm disable-user`, never uninstalled. The scripts skip anything not
+# installed on your TV, and record what they changed so the restore command undoes exactly that.
+# One package per line. Put a # in front of a line to keep that app.
+#
+# Never disabled, whatever this file says (the scripts refuse them):
+#   com.tcl.tv, com.tcl.tvinput (Live TV, HDMI), com.tcl.suspension (Input picker),
+#   com.tcl.dashboard (quick-settings panel), com.tcl.autopair (remote pairing),
+#   com.tcl.systemserver, com.tcl.providers.config, com.tcl.initsetup, com.tcl.factory.view
+#   (these three together dropped Wi-Fi on one set), the Google TV launcher and setup apps,
+#   Google Play services and the Play Store, and every com.mediatek.* package.
+
+# --- TCL tracking and analytics ---
+com.tcl.ttvs                            # Samba TV ACR (watches what is on screen), TCL "BI" analytics
+com.tcl.bi                              # TCL analytics
+com.tcl.logkit                          # log capture and upload
+com.tcl.guard                           # TGuard: device-use tracking and "memory cleaner"
+com.google.android.feedback
+com.android.tv.feedbackconsent
+
+# --- TCL ads, promos and content pushers ---
+com.tcl.messagebox                      # TCL push messages and promos
+com.tcl.tv.tclhome_passive              # pushes TCL content to the home screen at boot
+com.tcl.channelplus                     # TCL Live FAST channels
+com.tcl.tv.plus                         # TCL TV+ content app
+com.tcl.waterfall.overseas              # TCL recommendation feed
+com.tcl.partnercustomizer               # TCL tweaks to Google TV home rows
+com.tcl.interactive                     # TCL TIAS background service
+com.tcl.smartlink.core                  # bundles a silent app installer
+com.tcl.overseasappshow                 # TCL app promotions
+com.tcl.usercenter                      # TCL account sign-in nags
+android.autoinstalls.config.google.gtvpai   # silently installs partner apps
+com.google.android.partnersetup         # partner-app attribution
+
+# --- Android ad measurement (Privacy Sandbox, Android 14 sets) ---
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# --- Retail demo and hotel mode ---
+com.tcl.exhibit
+com.tcl.esticker
+com.tcl.hotelmenu
+
+# --- Preloaded apps nobody asked for ---
+com.tcl.ocean.instructions              # e-manual
+com.tcl.repairguide
+com.tcl.browser                         # TCL web browser
+com.tcl.smartalexa                      # Alexa
+com.google.android.play.games
+
+# --- Optional: remove the # to disable these too ---
+# com.google.android.apps.tv.dreamx     # Ambient-mode screensaver (shows recommendations)
+# com.google.android.youtube.tvmusic    # YouTube Music
+# com.google.android.videos             # Google TV "Shop" tab and purchases
+# com.google.android.katniss            # Google Assistant voice search: the mic button stops working
+# com.tcl.ui_mediaCenter                # Plays videos and photos from USB drives
+# com.tcl.UpdatePeripheral              # TCL soundbar firmware updates
+# com.tcl.gamebar                       # Game mode / VRR overlay for consoles
+# com.tcl.airplay2                      # AirPlay from iPhone
+# com.google.android.apps.mediashell    # Chromecast: casting from your phone stops working
+# com.tcl.t_solo                        # "Listen alone" Bluetooth headphone helper
+# com.tcl.hearaid
+# com.tcl.magiconnectfree               # TCL phone-to-TV screen mirroring
+# com.tcl.gallery
