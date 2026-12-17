@@ -23,7 +23,8 @@ usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 command -v adb >/dev/null 2>&1 ||
   die "adb not found. Install Android SDK Platform-Tools: https://developer.android.com/tools/releases/platform-tools"
 
-tv() { adb -s "$TARGET" shell "$@" | tr -d '\r'; }
+# No stdin for adb: it would swallow the rest of the list that restore is looping over.
+tv() { adb -s "$TARGET" shell "$@" </dev/null | tr -d '\r'; }
 
 state() { adb devices | tr -d '\r' | awk -v t="$TARGET" '$1 == t { print $2 }'; }
 
@@ -84,8 +85,10 @@ cmd_apply() {
   dir="$BACKUPS/$(date +%Y%m%d-%H%M%S)"
   mkdir -p "$dir"
   tv getprop > "$dir/getprop.txt"
-  tv pm list packages | sed 's/^package://' | sort > "$dir/installed.txt"
-  tv pm list packages -d | sed 's/^package://' | sort > "$dir/disabled-before.txt"
+  # Main user only. Without --user, Android also lists what is disabled inside a Google TV kids profile,
+  # and those packages would be skipped as already off while still running for everyone else.
+  tv pm list packages --user 0 | sed 's/^package://' | sort > "$dir/installed.txt"
+  tv pm list packages --user 0 -d | sed 's/^package://' | sort > "$dir/disabled-before.txt"
   : > "$dir/changed.txt"
   echo "Backup: $dir"
   echo

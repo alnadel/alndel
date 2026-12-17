@@ -6,9 +6,20 @@ pushers, the silent partner-app installer, retail-demo apps and preloaded junk. 
 [`debloat.txt`](debloat.txt) keeps the packages that most of its 38 TCL Google TV lists disable with
 nothing reported broken.
 
+There are two lists:
+
+- [`debloat.txt`](debloat.txt), the default: junk, ads and tracking only.
+- [`ultralite.txt`](ultralite.txt): speed first. It also turns off voice search, casting to the TV
+  (Chromecast, AirPlay, Miracast), the ambient screensaver, the hearing-aid service, the TCL account and
+  TCL's channels. See [Faster still](#faster-still). Used on a real TCL G10 (Android 14) in December 2026.
+
+With either list:
+
 - Apps are **disabled, not uninstalled**. `restore` undoes it, and a factory reset undoes it too.
-- It **keeps the stock Google TV home screen**, HDMI inputs, Live TV, the remote, the quick-settings
-  panel, Chromecast, voice search, Play Store and firmware updates.
+- The default list **keeps the stock Google TV home screen**, HDMI inputs, Live TV, the remote, the
+  quick-settings panel, Chromecast, voice search, Play Store and firmware updates.
+- TCL's main analytics app, `com.tcl.ttvs`, is left on because on many sets it also installs firmware
+  updates. The Optional section of `debloat.txt` says how to check yours.
 - The scripts refuse to disable the packages that break TCL sets: inputs, the remote, quick settings,
   the three TCL services that dropped Wi-Fi on one set, Google TV home and setup, Play services, MediaTek.
 
@@ -41,7 +52,12 @@ and keeps an undo for each change. It can also put an ad-free launcher on the TV
    adb -s 192.168.100.5:<port> reboot
    ```
 
-5. Turn **Wireless debugging** off again when you are done.
+   Add a list's name to use it instead: `./debloat.sh apply 192.168.100.5:<port> ultralite.txt`.
+
+5. The TV switches Wireless debugging off when it restarts. To reconnect, turn it on again (the port
+   changes), or with USB debugging on use `adb connect 192.168.100.5:5555`.
+6. Turn **Wireless debugging** and **USB debugging** off when you are done. Neither goes off by itself for
+   good: USB debugging stays on through restarts.
 
 On Windows, use `powershell -ExecutionPolicy Bypass -File .\debloat.ps1` in place of `./debloat.sh`.
 
@@ -57,6 +73,23 @@ more you can turn off (YouTube Music, Ambient-mode screensaver, AirPlay, USB pla
 
 Each run saves the TV's package lists to `backups/<time>/` first (not committed to git).
 
+## Faster still
+
+After `ultralite.txt`, these settings help too (`adb -s <tv> shell settings put ...`):
+
+| Setting | Faster | Undo |
+|---|---|---|
+| `global window_animation_scale` | `0` | `1` |
+| `global transition_animation_scale` | `0` | `1` |
+| `global animator_duration_scale` | `0` | `1` |
+| `global wifi_scan_always_enabled` | `0` | `1` |
+| `secure screensaver_components` | `com.android.dreams.basic/.Colors` | `com.google.android.apps.tv.dreamx/.service.Backdrop` |
+
+The last one is needed because the list turns the ambient screensaver off.
+
+Removing games and apps nobody opens (Settings > Apps) frees storage, which a nearly full TV needs to stay
+quick.
+
 ## The ads on the Google TV home screen itself
 
 The big sponsored banner and "for you" rows come from the Google TV home app, which this list keeps so
@@ -65,8 +98,32 @@ nothing can leave the TV without a home screen. Two ways to get rid of them:
 - **Apps only mode**: Settings > Accounts & Sign-In > your Google account > Apps only mode. No
   recommendations or ads on the home screen, but no Google Assistant and no Play Store browsing.
 - **Replace the home screen** with an ad-free launcher: Tellyscope (Option A) does it, and
-  CleanYourTV's own launcher is in its repo.
+  CleanYourTV's own launcher is in its repo. It is also the biggest single saving on the G10: Google's
+  home used 177 MB and the launcher 67 MB.
 
-## After a firmware update
+If you replace it by hand, install the new one and check that it opens first. Then, one at a time:
 
-Updates can switch some of these apps back on. Run `apply` again: it only touches what is enabled.
+```
+adb -s <tv> shell pm disable-user --user 0 com.google.android.tungsten.setupwraith
+adb -s <tv> shell pm disable-user --user 0 com.google.android.apps.tv.launcherx
+```
+
+The scripts refuse these two on purpose, so `restore` does not cover them. To go back:
+
+```
+adb -s <tv> shell pm enable --user 0 com.google.android.apps.tv.launcherx
+adb -s <tv> shell pm enable --user 0 com.google.android.tungsten.setupwraith
+```
+
+- Check your build first (Settings > System > About). CleanYourTV has a report of a US TCL on
+  `UTT2.250416.001 AU12` that would not start up again with Google's home off. The G10 here is `AU02`.
+- Google TV kids profiles and their limits stop working: they belong to Google's home.
+- With CleanYourTV's launcher, the remote's settings, YouTube and Prime Video buttons only worked inside
+  other apps once its **Home button** accessibility service was on. The cost: a held volume button then
+  moves one step per press. With `volume_pauses_filter` on in the launcher's `config.xml`, only the first
+  press does, and the next one ramps as usual.
+
+## After an update
+
+Firmware and app updates can switch some of these apps back on. Run `apply` again: it only touches what is
+enabled.

@@ -80,8 +80,10 @@ function Read-List([string]$Path) {
   return $pkgs
 }
 
+# Main user only. Without --user, Android also lists what is disabled inside a Google TV kids profile,
+# and those packages would be skipped as already off while still running for everyone else.
 function Get-Packages {
-  @(Tv pm list packages @args | Where-Object { $_ -like 'package:*' } | ForEach-Object { $_.Substring(8) } | Sort-Object)
+  @(Tv pm list packages --user 0 @args | Where-Object { $_ -like 'package:*' } | ForEach-Object { $_.Substring(8) } | Sort-Object)
 }
 
 function Invoke-Apply {

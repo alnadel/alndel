@@ -16,7 +16,8 @@
 #   Google Play services and the Play Store, and every com.mediatek.* package.
 
 # --- TCL tracking and analytics ---
-com.tcl.ttvs                            # Samba TV ACR (watches what is on screen), TCL "BI" analytics
+tv.samba.ssm.ui                         # Samba TV ACR (watches what is on screen). Opt out in the TV's privacy settings
+                                        # too: com.tcl.ttvs can switch it back on at the next start
 com.tcl.bi                              # TCL analytics
 com.tcl.logkit                          # log capture and upload
 com.tcl.guard                           # TGuard: device-use tracking and "memory cleaner"
@@ -29,7 +30,6 @@ com.tcl.tv.tclhome_passive              # pushes TCL content to the home screen 
 com.tcl.channelplus                     # TCL Live FAST channels
 com.tcl.tv.plus                         # TCL TV+ content app
 com.tcl.waterfall.overseas              # TCL recommendation feed
-com.tcl.partnercustomizer               # TCL tweaks to Google TV home rows
 com.tcl.interactive                     # TCL TIAS background service
 com.tcl.smartlink.core                  # bundles a silent app installer
 com.tcl.overseasappshow                 # TCL app promotions
@@ -55,6 +55,13 @@ com.tcl.smartalexa                      # Alexa
 com.google.android.play.games
 
 # --- Optional: remove the # to disable these too ---
+# com.tcl.ttvs                          # TCL "BI" analytics and the Samba TV frame service, but on many sets (G10 and
+                                        # others) it is also the FIRMWARE UPDATER: off means no system or security
+                                        # updates. Yours is one if this prints anything:
+                                        # adb shell "dumpsys package com.tcl.ttvs | grep -i -m1 versionUpdateApp"
+# com.tcl.partnercustomizer             # Tells the Google TV home which app is Live TV, and on some sets opens the
+                                        # remote's YouTube button. Little to gain: it did not run on a G10 with
+                                        # another home screen
 # com.google.android.apps.tv.dreamx     # Ambient-mode screensaver (shows recommendations)
 # com.google.android.youtube.tvmusic    # YouTube Music
 # com.google.android.videos             # Google TV "Shop" tab and purchases
